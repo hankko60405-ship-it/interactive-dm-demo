@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="可以在手機上折起、攤平、轉到背面的互動折疊 DM 示範。展覽內容皆為虛構。"
+    />
+    <meta name="theme-color" content="#f6f7f4" />
+    <title>光停在這裡｜霧岸美術館｜Folded DM</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="可以在手機上折的 DM" />
+    <meta property="og:description" content="點一下攤平，拖曳轉到背面。展覽內容為虛構示範。" />
+    <meta property="og:url" content="https://hankko60405-ship-it.github.io/interactive-dm-demo/" />
+    <meta property="og:image" content="https://hankko60405-ship-it.github.io/interactive-dm-demo/assets/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./assets/dm/front.jpg" as="image" fetchpriority="high" />
+    <link rel="preload" href="./assets/dm/back.jpg" as="image" />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #171c20;
+        --muted: #687178;
+        --blue: #1f5c4d;
+        --blue-deep: #174639;
+        --paper: #f8f4ea;
+        --line: rgba(23, 28, 32, 0.14);
+        --glass: rgba(255, 255, 252, 0.86);
+        --edge: clamp(18px, 2.7vw, 42px);
+      }
+
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      body,
+      button,
+      input { font-family: Inter, "Noto Sans TC", "PingFang TC", system-ui, sans-serif; }
+
+      button { color: inherit; -webkit-tap-highlight-color: transparent; }
+
+      .app,
+      .stage { position: relative; width: 100%; height: 100%; }
+
+      .stage {
+        isolation: isolate;
+        min-height: 100svh;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 70% 43%, #fff 0 18%, transparent 58%),
+          linear-gradient(145deg, #fafbf8, #eff1ee 70%, #f5f3ed);
+      }
+
+      canvas {
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+        outline: none;
+      }
+
+      canvas:active { cursor: grabbing; }
+      canvas:focus-visible { outline: 2px solid var(--blue); outline-offset: -7px; }
+
+      .topbar {
+        position: fixed;
+        z-index: 9;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 66px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 var(--edge);
+        border-bottom: 1px solid var(--line);
+        background: rgba(250, 251, 248, 0.76);
+        backdrop-filter: blur(12px);
+        pointer-events: none;
+      }
+
+      .brand { display: flex; align-items: center; }
+
+      .brand__logo {
+        display: block;
+        width: 160px;
+        height: auto;
+      }
+
+      .edition { color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: 0.1em; text-align: right; }
+
+      .sidebar {
+        position: fixed;
+        z-index: 8;
+        top: 112px;
+        left: var(--edge);
+        width: min(260px, 24vw);
+        pointer-events: none;
+      }
+
+      .thumb-label { margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+      .thumb-label + .thumb-row { margin-bottom: 10px; }
+      .thumb-row { display: flex; gap: 8px; }
+
+      .thumb {
+        flex: 1;
+        aspect-ratio: 2.12 / 1;
+        outline: 1px solid rgba(23, 28, 32, 0.1);
+        background-color: #fff;
+        background-repeat: no-repeat;
+        background-size: 100% 300%;
+        box-shadow: 0 2px 6px rgba(20, 30, 36, 0.06);
+      }
+
+
+      .sidebar__logo {
+        display: block;
+        width: min(250px, 100%);
+        height: auto;
+        margin: 24px 0 16px;
+      }
+
+      .chips { display: flex; gap: 18px; margin-bottom: 24px; }
+      .chip { color: var(--muted); font-size: 12px; font-weight: 650; }
+      .chip:first-child { color: var(--ink); }
+
+      .meta-list { margin: 0; border-top: 1px solid var(--line); }
+      .meta-list div { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .meta-list dt { color: var(--muted); font-size: 11px; }
+      .meta-list dd { margin: 0; color: var(--ink); font-size: 12px; font-weight: 650; line-height: 1.4; white-space: pre-line; }
+      .meta-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; pointer-events: auto; }
+      .meta-links:empty { display: none; }
+      .meta-links a { color: var(--ink); font-size: 12px; font-weight: 650; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+      .hint {
+        position: fixed;
+        z-index: 8;
+        bottom: max(var(--edge), env(safe-area-inset-bottom));
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.5;
+        pointer-events: none;
+      }
+
+      .hint { left: var(--edge); }
+      .hint strong { display: block; color: var(--ink); font-size: 11px; letter-spacing: 0.1em; }
+
+      .toolbar {
+        position: fixed;
+        z-index: 10;
+        left: 62%;
+        bottom: max(var(--edge), env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        gap: 4px 22px;
+        max-width: calc(100vw - 2 * var(--edge));
+        white-space: nowrap;
+        translate: -50% 0;
+      }
+
+      .tool-button {
+        flex: none;
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        color: var(--ink);
+        background: none;
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: underline;
+        text-decoration-color: var(--blue);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 6px;
+        cursor: pointer;
+        transition: color 160ms ease;
+      }
+
+      .tool-button--primary,
+      .tool-button[aria-pressed="true"] { color: var(--blue); }
+
+      .fold-slider { flex: none; display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; font-weight: 650; }
+      .fold-slider input { width: 110px; accent-color: var(--blue); cursor: ew-resize; }
+      .fold-slider output { min-width: 3em; color: var(--blue); font-variant-numeric: tabular-nums; }
+
+      @media (hover: hover) {
+        .tool-button:hover { color: var(--blue-deep); }
+      }
+
+      .tool-button:focus-visible,
+      .fold-slider input:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+      @media (max-width: 1100px) {
+        .hint { bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 52px); }
+      }
+
+      .loader {
+        position: absolute;
+        z-index: 20;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #f2f4f1;
+        transition: opacity 550ms ease, visibility 550ms;
+      }
+
+      .loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+      .loader__card { width: min(330px, 84vw); text-align: center; }
+      .loader__logo { display: block; width: min(280px, 78vw); height: auto; margin: 0 auto 18px; }
+      .loader__title { margin: 0 0 8px; color: var(--blue-deep); font-size: 22px; font-weight: 650; letter-spacing: -0.04em; }
+      .loader__copy { margin: 0 0 15px; color: var(--muted); font-size: 12px; }
+      .loader__track { height: 2px; overflow: hidden; background: rgba(31, 92, 77, 0.16); }
+      .loader__bar { display: block; width: 100%; height: 100%; background: var(--blue); transform: scaleX(0.05); transform-origin: left; transition: transform 200ms ease; }
+
+      .fatal-error { position: fixed; z-index: 30; left: 50%; bottom: 20px; width: min(520px, calc(100vw - 32px)); padding: 14px 16px; border: 1px solid #b35a5a; border-radius: 12px; color: #7d2626; background: #fff8f5; font-size: 13px; translate: -50% 0; }
+      .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+
+      @media (max-width: 760px) {
+        :root { --edge: 15px; }
+        .topbar { height: 58px; }
+        .brand__logo { width: 138px; }
+        .edition { max-width: 130px; font-size: 11px; letter-spacing: 0.02em; }
+        .sidebar { top: 78px; left: 15px; width: calc(100vw - 30px); }
+        .sidebar__logo { width: 174px; margin: 13px 0 9px; }
+        .thumb-label { display: none; }
+        .thumb-label + .thumb-row { margin: 0; }
+        .thumb-row { display: inline-flex; margin-right: 5px; gap: 4px; }
+        .thumb { flex: none; width: 40px; }
+        .chips,
+        .meta-list { display: none; }
+        .toolbar { left: 50%; gap: 18px; }
+        .fold-slider { display: none; }
+        .hint { bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 52px); width: auto; right: var(--edge); font-size: 11px; }
+      }
+
+      @media (max-width: 410px) {
+        .toolbar { gap: 18px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar" aria-label="展覽資訊">
+        <div class="brand">
+          <img class="brand__logo" data-logo src="./assets/brand/logo.png" alt="霧岸美術館 MISTSHORE MUSEUM" />
+          <h1 class="sr-only" data-title>光停在這裡｜霧岸美術館</h1>
+        </div>
+        <div class="edition" id="edition">互動折疊 DM 示範 · 內容皆為虛構</div>
+      </header>
+
+      <main class="stage" id="stage" aria-label="可上下折疊的 3D 展覽 DM">
+        <div class="loader" id="loader" role="status" aria-live="polite">
+          <div class="loader__card">
+            <img class="loader__logo" data-logo src="./assets/brand/logo.png" alt="" />
+            <p class="loader__title" data-title>光停在這裡｜霧岸美術館</p>
+            <p class="loader__copy" id="loader-copy">正在沿兩條水平折線建立雙面 DM…</p>
+            <div class="loader__track" aria-hidden="true"><span class="loader__bar" id="loader-bar"></span></div>
+          </div>
+        </div>
+
+        <aside class="sidebar" aria-label="DM 內容總覽">
+          <p class="thumb-label" id="label-front">正面 · FRONT</p>
+          <div class="thumb-row" id="thumbs-front" aria-hidden="true"></div>
+          <p class="thumb-label" id="label-back">背面 · BACK</p>
+          <div class="thumb-row" id="thumbs-back" aria-hidden="true"></div>
+          <img class="sidebar__logo" data-logo src="./assets/brand/logo.png" alt="霧岸美術館 MISTSHORE MUSEUM" />
+          <h2 class="sr-only" data-title>光停在這裡｜霧岸美術館</h2>
+          <div class="chips"><span class="chip" id="chip-front">上：正面</span><span class="chip" id="chip-back">下：反面</span></div>
+          <dl class="meta-list" id="meta-list">
+            <div><dt>展期</dt><dd>2027.01.16 — 04.18</dd></div>
+            <div><dt>開放</dt><dd>週二至週日 10:00 — 18:00</dd></div>
+            <div><dt>主辦</dt><dd>霧岸美術館（虛構）</dd></div>
+          </dl>
+          <p class="meta-links" id="meta-links"></p>
+        </aside>
+
+        <div class="hint" aria-hidden="true"><strong id="hint-title">HOW TO EXPLORE</strong><span id="hint-copy">點紙面收合／攤平 · 拖曳旋轉 · 滾輪縮放</span></div>
+        <p class="sr-only" id="fold-description" aria-live="polite">橫式三片 · 正反雙面上下折</p>
+
+        <nav class="toolbar" aria-label="折疊 DM 操作">
+          <button class="tool-button tool-button--primary" id="fold-toggle" type="button" aria-pressed="true">↕ <span>攤平</span></button>
+          <label class="fold-slider" id="fold-slider"><span id="fold-label">折疊</span> <input id="fold-range" type="range" min="0" max="100" value="56" aria-label="折疊程度" /><output id="fold-percent" for="fold-range">56%</output></label>
+          <button class="tool-button" id="rotate-toggle" type="button" aria-pressed="false">360° <span>旋轉</span></button>
+          <button class="tool-button" id="zoom-toggle" type="button" aria-pressed="false">＋ <span>放大</span></button>
+          <button class="tool-button" id="reset-view" type="button">↺ <span>重置</span></button>
+        </nav>
+
+        <p class="sr-only" id="canvas-help">這是一張橫式三片雙面 DM，左畫板為正面、右畫板為反面，沿兩條水平折線上下交替收合。按空白鍵在折疊與完全攤平之間切換，R 鍵自動旋轉，Z 鍵放大。</p>
+
+        <noscript><img src="./assets/dm/front.jpg" alt="虛構美術館特展「光停在這裡」的 DM。" style="width: 100%; height: 100%; object-fit: contain" /></noscript>
+      </main>
+    </div>
+    <script src="./project-data.js"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
