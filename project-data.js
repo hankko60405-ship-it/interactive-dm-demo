@@ -35,7 +35,7 @@ window.DM_PROJECT = {
     ],
     "organizer": "霧岸美術館（虛構）",
     "links": [],
-    "subtitle": "互動折疊 DM 示範 · 內容皆為虛構"
+    "subtitle": "互動折疊 DM 示範，內容皆為虛構"
   },
   "ui": {
     "locale": "zh-Hant",

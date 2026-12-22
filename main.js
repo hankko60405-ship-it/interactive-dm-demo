@@ -16,18 +16,18 @@ const DEFAULTS = {
 
 const STRINGS = {
   "zh-Hant": {
-    front: "正面 · FRONT", back: "背面 · BACK", chipFront: "上：正面", chipBack: "下：反面",
-    organizer: "主辦", hintTitle: "HOW TO EXPLORE", hint: "點紙面收合／攤平 · 拖曳旋轉 · 滾輪縮放",
+    front: "正面", back: "背面",
+    organizer: "主辦", hint: "點紙面收合或攤平，拖曳旋轉，滾輪縮放", hintTouch: "點紙面收合或攤平，拖曳旋轉，雙指縮放",
     fold: "折疊", flatten: "攤平", collapse: "收合", rotate: "旋轉", stop: "停止", zoomIn: "放大", zoomOut: "縮小", reset: "重置",
     descFlat: "完全攤平 · 正面／反面全幅展示", descFolded: (n) => `橫式${n}片 · 正反雙面上下折`,
-    loading: "正在沿水平折線建立雙面 DM…", loadingFront: "正在讀取 DM 正面…", loadingBack: "正在讀取 DM 背面…", done: "長頁折疊完成",
+    loading: "正在打開 DM…", loadingFront: "正在打開 DM…", loadingBack: "正在打開 DM…", done: "完成",
     fail: "折疊 DM 載入失敗。請透過靜態伺服器開啟後重新整理。", canvas: "可上下手風琴式折疊、旋轉與縮放的橫式長頁 DM",
     areaInfo: "展覽資訊", areaSidebar: "DM 內容總覽", areaTools: "折疊 DM 操作", rangeLabel: "折疊程度",
     help: (n) => `這是一張橫式${n}片雙面 DM，沿水平折線上下交替收合。按空白鍵在折疊與完全攤平之間切換，R 鍵自動旋轉，Z 鍵放大，Home 鍵重置。`,
   },
   en: {
-    front: "FRONT", back: "BACK", chipFront: "Top: front", chipBack: "Below: back",
-    organizer: "Organizer", hintTitle: "HOW TO EXPLORE", hint: "Tap the paper to fold or flatten · drag to rotate · scroll to zoom",
+    front: "Front", back: "Back",
+    organizer: "Organizer", hint: "Tap the paper to fold or flatten, drag to rotate, scroll to zoom", hintTouch: "Tap the paper to fold or flatten, drag to rotate, pinch to zoom",
     fold: "Fold", flatten: "Flatten", collapse: "Fold", rotate: "Rotate", stop: "Stop", zoomIn: "Zoom in", zoomOut: "Zoom out", reset: "Reset",
     descFlat: "Fully flat · front and back at full size", descFolded: (n) => `${n} landscape panels · double-sided accordion fold`,
     loading: "Building the double-sided DM…", loadingFront: "Loading the front…", loadingBack: "Loading the back…", done: "Ready",
@@ -144,8 +144,6 @@ function applyProject() {
 
   text("label-front", T.front);
   text("label-back", T.back);
-  text("chip-front", T.chipFront);
-  text("chip-back", T.chipBack);
   buildThumbs("thumbs-front", dm.frontImage);
   buildThumbs("thumbs-back", dm.backImage);
 
@@ -175,8 +173,7 @@ function applyProject() {
     links.append(a);
   }
 
-  text("hint-title", T.hintTitle);
-  text("hint-copy", T.hint);
+  text("hint-copy", window.matchMedia("(pointer: coarse)").matches ? T.hintTouch : T.hint);
   text("fold-label", T.fold);
   text("loader-copy", T.loading);
   text("canvas-help", accessibility.alt ? `${accessibility.alt} ${T.help(PANEL_COUNT)}` : T.help(PANEL_COUNT));
@@ -466,7 +463,6 @@ function toggleFold() {
 function setZoom(value) {
   zoomed = value;
   zoomToggle.setAttribute("aria-pressed", String(zoomed));
-  zoomToggle.firstChild.textContent = zoomed ? "− " : "＋ ";
   zoomToggle.querySelector("span").textContent = zoomed ? T.zoomOut : T.zoomIn;
   autoFit = true;
 }
@@ -481,7 +477,6 @@ function resetView() {
   setAutoRotate(false);
   zoomed = false;
   zoomToggle.setAttribute("aria-pressed", "false");
-  zoomToggle.firstChild.textContent = "＋ ";
   zoomToggle.querySelector("span").textContent = T.zoomIn;
   setFoldTarget(CONFIG.panel.defaultFold);
   presentationRoot.rotation.set(0, 0, -0.025);

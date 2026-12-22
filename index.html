@@ -24,12 +24,11 @@
       :root {
         color-scheme: light;
         --ink: #171c20;
-        --muted: #687178;
+        --muted: #5a6369;
         --blue: #1f5c4d;
         --blue-deep: #174639;
         --paper: #f8f4ea;
         --line: rgba(23, 28, 32, 0.14);
-        --glass: rgba(255, 255, 252, 0.86);
         --edge: clamp(18px, 2.7vw, 42px);
       }
 
@@ -47,7 +46,7 @@
 
       body,
       button,
-      input { font-family: Inter, "Noto Sans TC", "PingFang TC", system-ui, sans-serif; }
+      input { font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif; }
 
       button { color: inherit; -webkit-tap-highlight-color: transparent; }
 
@@ -58,9 +57,7 @@
         isolation: isolate;
         min-height: 100svh;
         overflow: hidden;
-        background:
-          radial-gradient(circle at 70% 43%, #fff 0 18%, transparent 58%),
-          linear-gradient(145deg, #fafbf8, #eff1ee 70%, #f5f3ed);
+        background: #f6f7f4;
       }
 
       canvas {
@@ -89,9 +86,6 @@
         align-items: center;
         justify-content: space-between;
         padding: 0 var(--edge);
-        border-bottom: 1px solid var(--line);
-        background: rgba(250, 251, 248, 0.76);
-        backdrop-filter: blur(12px);
         pointer-events: none;
       }
 
@@ -103,7 +97,7 @@
         height: auto;
       }
 
-      .edition { color: var(--muted); font-size: 11px; font-weight: 650; letter-spacing: 0.1em; text-align: right; }
+      .edition { color: var(--muted); font-size: 14px; font-weight: 400; text-align: right; }
 
       .sidebar {
         position: fixed;
@@ -114,8 +108,8 @@
         pointer-events: none;
       }
 
-      .thumb-label { margin: 0 0 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
-      .thumb-label + .thumb-row { margin-bottom: 10px; }
+      .thumb-label { margin: 0 0 8px; color: var(--muted); font-size: 14px; font-weight: 400; }
+      .thumb-label + .thumb-row { margin-bottom: 20px; }
       .thumb-row { display: flex; gap: 8px; }
 
       .thumb {
@@ -125,42 +119,29 @@
         background-color: #fff;
         background-repeat: no-repeat;
         background-size: 100% 300%;
-        box-shadow: 0 2px 6px rgba(20, 30, 36, 0.06);
       }
 
 
-      .sidebar__logo {
-        display: block;
-        width: min(250px, 100%);
-        height: auto;
-        margin: 24px 0 16px;
-      }
 
-      .chips { display: flex; gap: 18px; margin-bottom: 24px; }
-      .chip { color: var(--muted); font-size: 12px; font-weight: 650; }
-      .chip:first-child { color: var(--ink); }
-
-      .meta-list { margin: 0; border-top: 1px solid var(--line); }
-      .meta-list div { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-      .meta-list dt { color: var(--muted); font-size: 11px; }
-      .meta-list dd { margin: 0; color: var(--ink); font-size: 12px; font-weight: 650; line-height: 1.4; white-space: pre-line; }
+      .meta-list { margin: 28px 0 0; border-top: 1px solid var(--line); }
+      .meta-list div { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .meta-list dt { color: var(--muted); font-size: 14px; }
+      .meta-list dd { margin: 0; color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.5; white-space: pre-line; }
       .meta-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; pointer-events: auto; }
       .meta-links:empty { display: none; }
-      .meta-links a { color: var(--ink); font-size: 12px; font-weight: 650; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+      .meta-links a { color: var(--ink); font-size: 14px; font-weight: 500; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
       .hint {
         position: fixed;
         z-index: 8;
         bottom: max(var(--edge), env(safe-area-inset-bottom));
         color: var(--muted);
-        font-size: 12px;
-        font-weight: 600;
-        line-height: 1.5;
+        font-size: 14px;
+        line-height: 1.6;
         pointer-events: none;
       }
 
       .hint { left: var(--edge); }
-      .hint strong { display: block; color: var(--ink); font-size: 11px; letter-spacing: 0.1em; }
 
       .toolbar {
         position: fixed;
@@ -182,8 +163,8 @@
         border: 0;
         color: var(--ink);
         background: none;
-        font-size: 13px;
-        font-weight: 650;
+        font-size: 16px;
+        font-weight: 500;
         text-decoration: underline;
         text-decoration-color: var(--blue);
         text-decoration-thickness: 2px;
@@ -195,7 +176,7 @@
       .tool-button--primary,
       .tool-button[aria-pressed="true"] { color: var(--blue); }
 
-      .fold-slider { flex: none; display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 13px; font-weight: 650; }
+      .fold-slider { flex: none; display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 16px; font-weight: 500; }
       .fold-slider input { width: 110px; accent-color: var(--blue); cursor: ew-resize; }
       .fold-slider output { min-width: 3em; color: var(--blue); font-variant-numeric: tabular-nums; }
 
@@ -216,37 +197,34 @@
         inset: 0;
         display: grid;
         place-items: center;
-        background: #f2f4f1;
+        background: #f6f7f4;
         transition: opacity 550ms ease, visibility 550ms;
       }
 
       .loader.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
       .loader__card { width: min(330px, 84vw); text-align: center; }
-      .loader__logo { display: block; width: min(280px, 78vw); height: auto; margin: 0 auto 18px; }
-      .loader__title { margin: 0 0 8px; color: var(--blue-deep); font-size: 22px; font-weight: 650; letter-spacing: -0.04em; }
-      .loader__copy { margin: 0 0 15px; color: var(--muted); font-size: 12px; }
+      .loader__title { margin: 0 0 8px; color: var(--blue-deep); font-size: 22px; font-weight: 700; }
+      .loader__copy { margin: 0 0 15px; color: var(--muted); font-size: 14px; }
       .loader__track { height: 2px; overflow: hidden; background: rgba(31, 92, 77, 0.16); }
       .loader__bar { display: block; width: 100%; height: 100%; background: var(--blue); transform: scaleX(0.05); transform-origin: left; transition: transform 200ms ease; }
 
-      .fatal-error { position: fixed; z-index: 30; left: 50%; bottom: 20px; width: min(520px, calc(100vw - 32px)); padding: 14px 16px; border: 1px solid #b35a5a; border-radius: 12px; color: #7d2626; background: #fff8f5; font-size: 13px; translate: -50% 0; }
+      .fatal-error { position: fixed; z-index: 30; left: 50%; bottom: 20px; width: min(520px, calc(100vw - 32px)); padding: 14px 16px; border-top: 2px solid #b35a5a; color: #7d2626; background: var(--paper); font-size: 14px; translate: -50% 0; }
       .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
 
       @media (max-width: 760px) {
         :root { --edge: 15px; }
         .topbar { height: 58px; }
         .brand__logo { width: 138px; }
-        .edition { max-width: 130px; font-size: 11px; letter-spacing: 0.02em; }
+        .edition { max-width: 9.5em; font-size: 13px; line-height: 1.5; }
         .sidebar { top: 78px; left: 15px; width: calc(100vw - 30px); }
-        .sidebar__logo { width: 174px; margin: 13px 0 9px; }
         .thumb-label { display: none; }
         .thumb-label + .thumb-row { margin: 0; }
         .thumb-row { display: inline-flex; margin-right: 5px; gap: 4px; }
         .thumb { flex: none; width: 40px; }
-        .chips,
         .meta-list { display: none; }
         .toolbar { left: 50%; gap: 18px; }
         .fold-slider { display: none; }
-        .hint { bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 52px); width: auto; right: var(--edge); font-size: 11px; }
+        .hint { bottom: calc(max(var(--edge), env(safe-area-inset-bottom)) + 52px); width: auto; right: var(--edge); font-size: 14px; }
       }
 
       @media (max-width: 410px) {
@@ -273,27 +251,23 @@
           <img class="brand__logo" data-logo src="./assets/brand/logo.png" alt="霧岸美術館 MISTSHORE MUSEUM" />
           <h1 class="sr-only" data-title>光停在這裡｜霧岸美術館</h1>
         </div>
-        <div class="edition" id="edition">互動折疊 DM 示範 · 內容皆為虛構</div>
+        <div class="edition" id="edition">互動折疊 DM 示範，內容皆為虛構</div>
       </header>
 
       <main class="stage" id="stage" aria-label="可上下折疊的 3D 展覽 DM">
         <div class="loader" id="loader" role="status" aria-live="polite">
           <div class="loader__card">
-            <img class="loader__logo" data-logo src="./assets/brand/logo.png" alt="" />
             <p class="loader__title" data-title>光停在這裡｜霧岸美術館</p>
-            <p class="loader__copy" id="loader-copy">正在沿兩條水平折線建立雙面 DM…</p>
+            <p class="loader__copy" id="loader-copy">正在打開 DM…</p>
             <div class="loader__track" aria-hidden="true"><span class="loader__bar" id="loader-bar"></span></div>
           </div>
         </div>
 
         <aside class="sidebar" aria-label="DM 內容總覽">
-          <p class="thumb-label" id="label-front">正面 · FRONT</p>
+          <p class="thumb-label" id="label-front">正面</p>
           <div class="thumb-row" id="thumbs-front" aria-hidden="true"></div>
-          <p class="thumb-label" id="label-back">背面 · BACK</p>
+          <p class="thumb-label" id="label-back">背面</p>
           <div class="thumb-row" id="thumbs-back" aria-hidden="true"></div>
-          <img class="sidebar__logo" data-logo src="./assets/brand/logo.png" alt="霧岸美術館 MISTSHORE MUSEUM" />
-          <h2 class="sr-only" data-title>光停在這裡｜霧岸美術館</h2>
-          <div class="chips"><span class="chip" id="chip-front">上：正面</span><span class="chip" id="chip-back">下：反面</span></div>
           <dl class="meta-list" id="meta-list">
             <div><dt>展期</dt><dd>2027.01.16 — 04.18</dd></div>
             <div><dt>開放</dt><dd>週二至週日 10:00 — 18:00</dd></div>
@@ -302,15 +276,15 @@
           <p class="meta-links" id="meta-links"></p>
         </aside>
 
-        <div class="hint" aria-hidden="true"><strong id="hint-title">HOW TO EXPLORE</strong><span id="hint-copy">點紙面收合／攤平 · 拖曳旋轉 · 滾輪縮放</span></div>
+        <div class="hint" aria-hidden="true"><span id="hint-copy">點紙面收合或攤平，拖曳旋轉，滾輪縮放</span></div>
         <p class="sr-only" id="fold-description" aria-live="polite">橫式三片 · 正反雙面上下折</p>
 
         <nav class="toolbar" aria-label="折疊 DM 操作">
-          <button class="tool-button tool-button--primary" id="fold-toggle" type="button" aria-pressed="true">↕ <span>攤平</span></button>
+          <button class="tool-button tool-button--primary" id="fold-toggle" type="button" aria-pressed="true"><span>攤平</span></button>
           <label class="fold-slider" id="fold-slider"><span id="fold-label">折疊</span> <input id="fold-range" type="range" min="0" max="100" value="56" aria-label="折疊程度" /><output id="fold-percent" for="fold-range">56%</output></label>
-          <button class="tool-button" id="rotate-toggle" type="button" aria-pressed="false">360° <span>旋轉</span></button>
-          <button class="tool-button" id="zoom-toggle" type="button" aria-pressed="false">＋ <span>放大</span></button>
-          <button class="tool-button" id="reset-view" type="button">↺ <span>重置</span></button>
+          <button class="tool-button" id="rotate-toggle" type="button" aria-pressed="false"><span>旋轉</span></button>
+          <button class="tool-button" id="zoom-toggle" type="button" aria-pressed="false"><span>放大</span></button>
+          <button class="tool-button" id="reset-view" type="button"><span>重置</span></button>
         </nav>
 
         <p class="sr-only" id="canvas-help">這是一張橫式三片雙面 DM，左畫板為正面、右畫板為反面，沿兩條水平折線上下交替收合。按空白鍵在折疊與完全攤平之間切換，R 鍵自動旋轉，Z 鍵放大。</p>
